@@ -186,7 +186,7 @@ function Audience() {
       <div className="grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-4">
           <p className="f-mono text-xs uppercase text-[var(--teal)]">Para quem é</p>
-          <h2 className="f-wide mt-4 text-3xl uppercase md:text-4xl">Para quem é dono ou trabalha em clínicas</h2>
+          <h2 className="f-wide mt-4 text-3xl uppercase md:text-4xl">Para quem é de clínicas, hospitais e ILPI<span className="lowercase">s</span></h2>
         </Reveal>
         <Reveal className="md:col-span-8" delay={100}>
           <p className="max-w-2xl text-lg leading-relaxed">
