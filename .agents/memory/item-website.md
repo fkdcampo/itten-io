@@ -11,8 +11,8 @@ A apresentação deve ser bem enxuta e gráfica. O público são profissionais d
 
 Ao final da página, deverá haver formulário de captação com nome, WhatsApp e e-mail.
 
-O usuário gostou da hero gráfica e decidiu mantê-la sem vídeo por enquanto; talvez acrescente um filme depois. Não tratar o vídeo como entrega pendente nem gerar mídia substituta.
+O usuário gostou da composição gráfica da hero e depois enviou um vídeo para usar como fundo, com máscara no laranja atual a aproximadamente 50% de opacidade. Não gerar mídia substituta.
 
-**Why:** O usuário autorizou montar a página sem vídeo e depois disse que gostou da hero atual e talvez nem use filme.
+**Why:** O usuário enviou seu próprio filme e pediu explicitamente para usá-lo sob uma camada laranja semitransparente.
 
-**How to apply:** Preservar a direção gráfica aprovada da hero. Só adicionar vídeo se o usuário pedir novamente.
+**How to apply:** Preservar a composição e tipografia aprovadas ao ajustar o vídeo de fundo; manter a máscara laranja.

@@ -9,6 +9,12 @@ import * as zod from 'zod';
 
 
 /**
+ * @summary Vídeo público de fundo da hero
+ */
+export const GetHeroVideoResponse = zod.unknown()
+
+
+/**
  * Returns server health status
  * @summary Health check
  */

@@ -11,6 +11,24 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /webinar/hero-video:
+    get:
+      operationId: getHeroVideo
+      summary: Vídeo público de fundo da hero
+      responses:
+        "200":
+          description: Vídeo MP4 completo
+          content:
+            video/mp4:
+              schema:
+                type: string
+                format: binary
+        "206":
+          description: Intervalo de bytes do vídeo
+        "416":
+          description: Intervalo inválido
+        "502":
+          description: Vídeo indisponível
   /healthz:
     get:
       operationId: healthCheck

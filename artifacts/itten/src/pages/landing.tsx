@@ -87,10 +87,40 @@ function Header() {
 }
 
 function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoPaused, setVideoPaused] = useState(false);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const applyPreference = () => {
+      if (preference.matches) videoRef.current?.pause();
+    };
+    applyPreference();
+    preference.addEventListener("change", applyPreference);
+    return () => preference.removeEventListener("change", applyPreference);
+  }, []);
+
   return (
     <section id="top" className="relative overflow-hidden bg-[var(--verm)] text-[var(--paper)]">
-      {/* Graphic field — keep video-free unless the user requests it later */}
+      {/* The orange mask stays above the film and below all text. */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          tabIndex={-1}
+          onPlay={() => setVideoPaused(false)}
+          onPause={() => setVideoPaused(true)}
+          onLoadedData={() => {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) videoRef.current?.pause();
+          }}
+          className="absolute inset-0 h-full w-full object-cover"
+        >
+          <source src={`${import.meta.env.BASE_URL}api/webinar/hero-video`} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-[var(--verm)] opacity-50" />
         <div className="absolute bottom-0 left-0 h-[38%] w-[46%] bg-[var(--ink)] opacity-[.06]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(246,242,234,.18)_1px,transparent_1px)] bg-[size:12.5%_100%]" />
       </div>
@@ -120,6 +150,19 @@ function Hero() {
           </Reveal>
         </div>
       </div>
+      <button
+        type="button"
+        className="absolute bottom-3 right-5 z-10 border border-[var(--paper)]/60 bg-[var(--ink)]/40 px-3 py-1 text-xs text-[var(--paper)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        onClick={() => {
+          const video = videoRef.current;
+          if (!video) return;
+          if (video.paused) void video.play().catch(() => setVideoPaused(true));
+          else video.pause();
+        }}
+        aria-label={videoPaused ? "Reproduzir vídeo de fundo" : "Pausar vídeo de fundo"}
+      >
+        {videoPaused ? "Reproduzir vídeo" : "Pausar vídeo"}
+      </button>
     </section>
   );
 }
