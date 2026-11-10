@@ -437,7 +437,7 @@
 html{scroll-behavior:smooth}
 .f-wide{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:850;letter-spacing:-0.02em;line-height:.92}
 .f-mono{font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
-.logo{display:block;background-image:var(--src);background-repeat:no-repeat;background-size:139% auto;background-position:50% 50%;aspect-ratio:230/76}
+.logo{display:block;background-image:var(--src);background-repeat:no-repeat;background-size:139% auto;background-position:50% 50%;aspect-ratio:230/90}
 .logo-white{filter:invert(1)}
 .btn-sq{display:inline-flex;align-items:center;gap:.75rem;border:1.5px solid currentColor;padding:1rem 1.4rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;transition:background-color .25s,color .25s}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}

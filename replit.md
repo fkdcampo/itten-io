@@ -35,7 +35,7 @@ Landing page em português voltada a profissionais de saúde em geral, com formu
 - Frontend: `artifacts/itten` (rota `/`).
 - Captação: `POST /api/webinar/registrations`, definido no OpenAPI compartilhado.
 - Inscrições: tabela `webinar_registrations`, sem endpoint público de listagem.
-- O usuário enviará posteriormente o vídeo de fundo da hero. Não gerar mídia substituta.
+- Manter a hero gráfica sem vídeo; o usuário gostou do resultado e pode reconsiderar o filme depois. Não gerar mídia substituta.
 - Referência visual fornecida: https://sva.edu/admissions/learn-more-about-sva. Usar os logos da Itten, não os da SVA.
 
 ## User preferences

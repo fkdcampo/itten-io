@@ -74,9 +74,9 @@ const AUDIENCE = ["Médicos", "Biomédicos", "Gestores de clínicas", "Dentistas
 function Header() {
   return (
     <header className="absolute inset-x-0 top-0 z-20 text-[var(--paper)]">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-5 md:px-10">
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 py-5 md:px-10">
         <a href="#top" aria-label="Itten — início" data-testid="link-home">
-          <Logo white className="w-20 md:w-24" />
+          <Logo white className="w-40 md:w-56" />
         </a>
         <a href="#inscricao" className="btn-sq !py-2.5 hover:bg-[var(--paper)] hover:text-[var(--verm)]" data-testid="link-header-cta">
           Inscreva-se <ArrowDownRight className="h-4 w-4" />
@@ -89,13 +89,12 @@ function Header() {
 function Hero() {
   return (
     <section id="top" className="relative overflow-hidden bg-[var(--verm)] text-[var(--paper)]">
-      {/* Graphic field — ready to host a background video later */}
+      {/* Graphic field — keep video-free unless the user requests it later */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-[12vw] top-[8%] h-[70vw] w-[70vw] max-h-[900px] max-w-[900px] rounded-full bg-[var(--teal)] mix-blend-multiply opacity-90 md:top-[-10%]" />
         <div className="absolute bottom-0 left-0 h-[38%] w-[46%] bg-[var(--ink)] opacity-[.06]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(246,242,234,.18)_1px,transparent_1px)] bg-[size:12.5%_100%]" />
       </div>
-      <div className="relative mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col justify-end px-5 pb-10 pt-28 md:px-10 md:pb-14">
+      <div className="relative mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col justify-end px-5 pb-10 pt-40 sm:pt-28 md:px-10 md:pb-14">
         <Reveal>
           <p className="f-mono mb-6 text-xs uppercase md:text-sm">Webinar gratuito · Um evento Itten · Movido Lab</p>
         </Reveal>

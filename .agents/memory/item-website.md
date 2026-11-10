@@ -11,10 +11,8 @@ A apresentação deve ser bem enxuta e gráfica. O público são profissionais d
 
 Ao final da página, deverá haver formulário de captação com nome, WhatsApp e e-mail.
 
-A imagem da hero ainda não foi escolhida. O usuário considera um vídeo de fundo e pode criá-lo aqui; não gerar esse material sem orientação.
+O usuário gostou da hero gráfica e decidiu mantê-la sem vídeo por enquanto; talvez acrescente um filme depois. Não tratar o vídeo como entrega pendente nem gerar mídia substituta.
 
-O usuário autorizou montar a página agora, deixando a hero sem vídeo. Ele enviará depois um vídeo de fundo para inserir ali.
+**Why:** O usuário autorizou montar a página sem vídeo e depois disse que gostou da hero atual e talvez nem use filme.
 
-**Why:** O usuário inicialmente pediu para aguardar e depois autorizou explicitamente montar a página sem o vídeo.
-
-**How to apply:** Montar com os materiais recebidos e manter a hero preparada para o vídeo futuro, sem gerar mídia substituta.
+**How to apply:** Preservar a direção gráfica aprovada da hero. Só adicionar vídeo se o usuário pedir novamente.
