@@ -46,17 +46,17 @@ const PATHS = [
   {
     n: "01",
     title: "Relacionamento e reativação de ex-pacientes",
-    tags: ["CRM", "Agentes de IA", "Automações", "Sistema Videoreach"],
+    tags: ["CRM", "Agentes de IA", "Automações", "Sistema AI Videoreach"],
   },
   {
     n: "02",
     title: "Indicações de pacientes, colegas e amigos",
-    tags: ["CRM", "Agentes de IA", "Automações"],
+    tags: ["CRM", "Agentes de IA", "Automações", "Sistemas de recompensa"],
   },
   {
     n: "03",
     title: "Captação orgânica pelo site e pelas redes sociais",
-    tags: ["SEO", "GEO", "AIO", "Social selling", "Criativos com IA", "Agentes de IA", "Automações"],
+    tags: ["SEO", "GEO", "AEO", "Social selling", "Criativos com IA", "Agentes de IA", "Automações"],
   },
   {
     n: "04",
