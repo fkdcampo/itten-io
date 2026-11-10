@@ -129,20 +129,12 @@ function Hero() {
             Tecnologia para um futuro mais humano
           </h1>
         </Reveal>
-        <div className="mt-10 grid gap-8 border-t border-[var(--paper)]/60 pt-6 md:grid-cols-12">
-          <Reveal className="md:col-span-6" delay={160}>
+        <div className="mt-10 border-t border-[var(--paper)]/60 pt-6">
+          <Reveal className="max-w-3xl" delay={160}>
+            <p className="f-wide mb-4 text-2xl uppercase md:text-3xl">Webinar gratuito</p>
             <p className="text-xl leading-snug md:text-2xl">
               Como usar IA, CRM, automações e outras tecnologias para atrair mais pacientes e cuidar melhor de quem já confia em você
             </p>
-          </Reveal>
-          <Reveal className="md:col-span-6 md:pl-8" delay={240}>
-            <p className="text-base leading-relaxed opacity-95">
-              Webinar gratuito com Francisco Del Campo, fundador da Agência de Marketing Itten, para profissionais de saúde e gestores de consultórios e clínicas.
-            </p>
-            <p className="f-mono mt-5 text-sm" data-testid="text-hero-date">{DATE_LINE}</p>
-            <a href="#inscricao" className="btn-sq mt-7 bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)] !border-[var(--paper)]" data-testid="link-hero-cta">
-              Quero me inscrever <ArrowRight className="h-4 w-4" />
-            </a>
           </Reveal>
         </div>
       </div>
