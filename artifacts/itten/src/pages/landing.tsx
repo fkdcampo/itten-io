@@ -120,9 +120,9 @@ function Hero() {
         <div className="absolute bottom-0 left-0 h-[38%] w-[46%] bg-[var(--ink)] opacity-[.06]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(246,242,234,.18)_1px,transparent_1px)] bg-[size:12.5%_100%]" />
       </div>
-      <div className="relative mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col justify-end px-5 pb-10 pt-40 sm:pt-28 md:px-10 md:pb-14">
+      <div className="relative mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col justify-center px-5 pb-10 pt-40 sm:pt-28 md:px-10 md:pb-14">
         <Reveal>
-          <p className="f-mono mb-6 text-xs uppercase md:text-sm">Webinar gratuito · Um evento Itten · Movido Lab</p>
+          <p className="f-mono mb-6 text-lg uppercase md:text-2xl">Webinar gratuito · Um evento Itten · Movido Lab</p>
         </Reveal>
         <Reveal delay={80}>
           <h1 className="f-wide max-w-[13ch] text-[11vw] uppercase md:text-[7.6vw] xl:text-[112px]" data-testid="text-hero-title">
@@ -130,10 +130,9 @@ function Hero() {
           </h1>
         </Reveal>
         <div className="mt-10 border-t border-[var(--paper)]/60 pt-6">
-          <Reveal className="max-w-3xl" delay={160}>
-            <p className="f-wide mb-4 text-2xl uppercase md:text-3xl">Webinar gratuito</p>
-            <p className="text-xl leading-snug md:text-2xl">
-              Como usar IA, CRM, automações e outras tecnologias para atrair mais pacientes e cuidar melhor de quem já confia em você
+          <Reveal className="max-w-5xl" delay={160}>
+            <p className="f-wide text-2xl !leading-[1.2] md:text-4xl">
+              Como usar IA, CRM, automações e outras tecnologias para atrair mais pacientes e cuidar melhor de quem em você já confia
             </p>
           </Reveal>
         </div>
