@@ -40,7 +40,7 @@ function Logo({ white = false, className = "" }: { white?: boolean; className?: 
   );
 }
 
-const DATE_LINE = "Quarta-feira, 18 de novembro de 2026, às 20h30 (horário de Brasília)";
+const DATE_LINE = "Terça-feira, 24 de novembro de 2026, às 19h30 (horário de Brasília)";
 
 const PATHS = [
   {
@@ -65,7 +65,7 @@ const PATHS = [
   },
 ];
 
-const AUDIENCE = ["Médicos", "Biomédicos", "Gestores de clínicas", "Dentistas", "Fisioterapeutas", "Psicólogos", "Nutricionistas", "Enfermeiros", "Todos os profissionais de saúde"];
+const AUDIENCE = ["Médicos", "Biomédicos", "Gestores de clínicas", "Dentistas", "Fisioterapeutas", "Psicólogos", "Nutricionistas", "Enfermeiros", "Esteticistas", "Todos os profissionais de saúde"];
 
 function Header() {
   return (
@@ -164,7 +164,7 @@ function Hero() {
 }
 
 function DateStrip() {
-  const items = ["18 · 11 · 2026", "20h30 Brasília", "Online e gratuito", "Itten · Movido Lab"];
+  const items = ["24 · 11 · 2026", "19h30 Brasília", "Online e gratuito", "Itten · Movido Lab"];
   const row = [...items, ...items, ...items, ...items];
   return (
     <div className="overflow-hidden border-y border-[var(--ink)] bg-[var(--paper)] py-4" aria-hidden>
@@ -196,11 +196,11 @@ function Audience() {
           <p className="max-w-2xl text-lg leading-relaxed">
             Para donos de clínicas, médicos, biomédicos, gestores, equipes de consultórios e clínicas e todos os profissionais de saúde que querem usar a tecnologia para ganhar tempo, ser encontrados e dedicar mais atenção a cada paciente.
           </p>
-          <ul className="mt-8 flex flex-wrap gap-2">
+          <ul className="mt-8 grid grid-cols-2 auto-rows-fr gap-2 lg:grid-cols-5">
             {AUDIENCE.map((a, i) => (
               <li
                 key={a}
-                className={`border border-[var(--ink)] px-3 py-1.5 text-sm ${i === AUDIENCE.length - 1 ? "bg-[var(--ink)] text-[var(--paper)]" : ""}`}
+                className={`flex min-w-0 items-center justify-center border border-[var(--ink)] px-2 py-3 text-center text-sm leading-snug ${i === AUDIENCE.length - 1 ? "bg-[var(--ink)] text-[var(--paper)]" : ""}`}
                 data-testid={`text-audience-${i}`}
               >
                 {a}
@@ -428,7 +428,7 @@ function Register() {
           <p className="f-mono text-xs uppercase">Inscrição gratuita</p>
           <h2 className="f-wide mt-4 text-[11vw] uppercase md:text-7xl">Participe do webinar gratuito</h2>
           <div className="mt-10 grid grid-cols-3 border-t border-[var(--paper)]">
-            {[["Quarta", "18 nov"], ["Horário", "20h30"], ["Fuso", "Brasília"]].map(([k, v]) => (
+            {[["Terça", "24 nov"], ["Horário", "19h30"], ["Fuso", "Brasília"]].map(([k, v]) => (
               <div key={k} className="border-b border-r border-[var(--paper)] py-4 pr-3 last:border-r-0 [&:not(:first-child)]:pl-3">
                 <p className="f-mono text-[11px] uppercase opacity-90">{k}</p>
                 <p className="f-wide mt-2 text-xl md:text-2xl">{v}</p>
