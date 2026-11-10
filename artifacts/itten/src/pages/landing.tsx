@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { ArrowDownRight, ArrowRight, Check, Loader2 } from "lucide-react";
 import { useRegisterWebinar } from "@workspace/api-client-react";
 import logoBlack from "@/assets/itten-black.png";
+import franciscoPhoto from "@/assets/francisco-del-campo.png";
 
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -147,11 +148,11 @@ function Audience() {
       <div className="grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-4">
           <p className="f-mono text-xs uppercase text-[var(--teal)]">Para quem é</p>
-          <h2 className="f-wide mt-4 text-3xl uppercase md:text-4xl">Quem cuida de gente</h2>
+          <h2 className="f-wide mt-4 text-3xl uppercase md:text-4xl">Para quem é dono ou trabalha em clínicas</h2>
         </Reveal>
         <Reveal className="md:col-span-8" delay={100}>
           <p className="max-w-2xl text-lg leading-relaxed">
-            Para médicos, biomédicos, gestores de consultórios e clínicas e todos os profissionais de saúde que querem usar a tecnologia para ganhar tempo, ser encontrados e dedicar mais atenção a cada paciente.
+            Para donos de clínicas, médicos, biomédicos, gestores, equipes de consultórios e clínicas e todos os profissionais de saúde que querem usar a tecnologia para ganhar tempo, ser encontrados e dedicar mais atenção a cada paciente.
           </p>
           <ul className="mt-8 flex flex-wrap gap-2">
             {AUDIENCE.map((a, i) => (
@@ -209,13 +210,13 @@ function Paths() {
 
 function Speaker() {
   return (
-    <section className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
+    <section id="sobre-francisco" className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
       <div className="grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-5">
-          <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--ink)] text-[var(--paper)]" aria-hidden>
+          <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--ink)] text-[var(--paper)]">
             <div className="absolute -left-1/4 bottom-[-20%] h-[90%] w-[120%] rounded-full bg-[var(--verm)]" />
             <div className="absolute right-6 top-6 h-24 w-24 rounded-full border-[1.5px] border-[var(--paper)]" />
-            <span className="f-wide absolute bottom-6 left-6 text-[22vw] leading-[.8] md:text-[150px]">FDC</span>
+            <img src={franciscoPhoto} alt="Francisco del Campo, fundador da Itten" width={820} height={1024} loading="lazy" className="absolute inset-0 h-full w-full object-contain object-bottom" />
           </div>
         </Reveal>
         <Reveal className="md:col-span-7 md:pl-6" delay={100}>
