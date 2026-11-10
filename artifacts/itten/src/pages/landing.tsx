@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowDownRight, ArrowRight, Check, Loader2 } from "lucide-react";
+import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { useRegisterWebinar } from "@workspace/api-client-react";
 import logoBlack from "@/assets/itten-black.png";
 import franciscoPhoto from "@/assets/francisco-del-campo.png";
@@ -73,9 +73,6 @@ function Header() {
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 py-5 md:px-10">
         <a href="#top" aria-label="Itten — início" data-testid="link-home">
           <Logo white className="w-40 md:w-56" />
-        </a>
-        <a href="#inscricao" className="btn-sq !py-2.5 hover:bg-[var(--paper)] hover:text-[var(--verm)]" data-testid="link-header-cta">
-          Inscreva-se <ArrowDownRight className="h-4 w-4" />
         </a>
       </div>
     </header>

@@ -1,1 +1,1 @@
-- [Website da Itten](item-website.md) — referência SVA, público de saúde e requisitos da landing; vídeo da hero será enviado depois.
+- [Website da Itten](item-website.md) — referência SVA, público de saúde, hero aprovada com vídeo e prévia social fiel à hero.

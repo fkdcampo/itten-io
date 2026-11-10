@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "HVii3fMNGktYQvnHQWaKh"
+uri = "file://artifacts/itten/public/itten-webinar-share.jpg"
+type = "image"
+title = "Imagem de compartilhamento da Itten"
+description = "Hero congelada com logo, sobrancelha, título e subtítulo, sem o botão de inscrição."
+logical_id = "3dd46a30-8df7-46af-aba1-dc15961f2db9"
+content_hash = "sha256:bdc5999d372c5a243d6e252309d9b65f0169ba2118edf49f787b6f5e962ef591"
+size = 180617
+mtime_ms = 1794343475774
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:24909891-d355-47a6-aedf-2ff82d7d9717/3dd46a30-8df7-46af-aba1-dc15961f2db9/12c4e059-9df2-4534-bbfd-259e0a14e82a"
+storage_version_token = "1794343537028445"
+content_type = "image/jpeg"

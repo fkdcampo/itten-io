@@ -22,3 +22,9 @@ O usuário gostou da composição gráfica da hero e depois enviou um vídeo par
 **Why:** O usuário enviou seu próprio filme e pediu explicitamente para usá-lo sob uma camada laranja semitransparente.
 
 **How to apply:** Preservar a composição e tipografia aprovadas ao ajustar o vídeo de fundo; manter a máscara laranja.
+
+A imagem de compartilhamento deve ser uma foto estática da hero aprovada, com logo, sobrancelha, título e subtítulo, sem o botão “Inscreva-se” do topo.
+
+**Why:** O usuário aprovou a composição (“Ficou muito bom”) e pediu essa mesma imagem ao compartilhar no WhatsApp.
+
+**How to apply:** Preservar a composição aprovada na prévia social; não substituir por arte genérica nem usar somente um frame sem os textos.
