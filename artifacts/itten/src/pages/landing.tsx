@@ -258,7 +258,7 @@ function Speaker() {
         <Reveal className="md:col-span-7 md:pl-6" delay={100}>
           <p className="f-mono text-xs uppercase text-[var(--verm)]">Quem conduz</p>
           <h2 className="f-wide mt-4 text-4xl uppercase md:text-6xl">
-            <span className="block">Sobre</span>
+            <span className="block text-[var(--teal)]">Sobre</span>
             <span className="block">Francisco</span>
             <span className="block">del Campo</span>
           </h2>
