@@ -263,7 +263,7 @@ function Speaker() {
     <section id="sobre-francisco" className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
       <div className="grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-5">
-          <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--teal)] text-[var(--paper)]">
+          <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#4D4D4D] text-[var(--paper)]">
             <img src={franciscoPhoto} alt="Francisco del Campo, fundador da Itten" width={820} height={1024} loading="lazy" className="absolute inset-0 h-full w-full object-contain object-bottom" />
           </div>
         </Reveal>
