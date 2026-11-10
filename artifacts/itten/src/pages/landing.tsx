@@ -214,7 +214,6 @@ function Speaker() {
       <div className="grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-5">
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--teal)] text-[var(--paper)]">
-            <div className="absolute right-6 top-6 h-24 w-24 rounded-full border-[1.5px] border-[var(--paper)]" />
             <img src={franciscoPhoto} alt="Francisco del Campo, fundador da Itten" width={820} height={1024} loading="lazy" className="absolute inset-0 h-full w-full object-contain object-bottom" />
           </div>
         </Reveal>
