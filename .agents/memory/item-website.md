@@ -9,6 +9,12 @@ O usuário indicou https://sva.edu/admissions/learn-more-about-sva como referên
 
 A apresentação deve ser bem enxuta e gráfica. O público são profissionais de saúde em geral, incluindo médicos, biomédicos, gestores e todos relacionados à área.
 
+Na seção dos quatro caminhos, o usuário quer as tecnologias evidentes de imediato: termos grandes em caixas coloridas, não frases ou parágrafos pequenos.
+
+**Why:** O usuário disse que o texto pequeno não funciona para comunicar quais tecnologias entram em cada caminho.
+
+**How to apply:** Ao revisar essa seção, priorizar nomes das tecnologias e leitura rápida; não reintroduzir explicações longas à direita.
+
 Ao final da página, deverá haver formulário de captação com nome, WhatsApp e e-mail.
 
 O usuário gostou da composição gráfica da hero e depois enviou um vídeo para usar como fundo, com máscara no laranja atual a aproximadamente 50% de opacidade. Não gerar mídia substituta.

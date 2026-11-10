@@ -45,27 +45,23 @@ const DATE_LINE = "Quarta-feira, 18 de novembro de 2026, às 20h30 (horário de 
 const PATHS = [
   {
     n: "01",
-    title: "Relacionamento e reativação",
-    body: "Use o CRM e agentes de IA para organizar retornos, acompanhar agendamentos e retomar o contato com ex-pacientes. Veja também como sistemas como a Videoreach ajudam a acompanhar a jornada do paciente conforme os protocolos da clínica.",
-    tags: ["CRM", "Agentes de IA", "Jornada"],
+    title: "Relacionamento e reativação de ex-pacientes",
+    tags: ["CRM", "Agentes de IA", "Automações", "Sistema Videoreach"],
   },
   {
     n: "02",
     title: "Indicações de pacientes, colegas e amigos",
-    body: "Registre no CRM de onde veio cada indicação e automatize lembretes para que a equipe acompanhe o contato até o agendamento.",
-    tags: ["Origem", "Lembretes", "Agendamento"],
+    tags: ["CRM", "Agentes de IA", "Automações"],
   },
   {
     n: "03",
     title: "Captação orgânica pelo site e pelas redes sociais",
-    body: "No site, use SEO, GEO e AIO para ajudar a clínica a ser encontrada nas buscas e nas respostas de IA. Nas redes sociais, use criativos com IA e automações para fazer social selling: iniciar conversas com quem interage, responder mensagens e encaminhar os contatos à equipe quando for preciso.",
-    tags: ["SEO · GEO · AIO", "Social selling"],
+    tags: ["SEO", "GEO", "AIO", "Social selling", "Criativos com IA", "Agentes de IA", "Automações"],
   },
   {
     n: "04",
     title: "Captação por anúncios digitais",
-    body: "Crie e teste anúncios no Google, no Meta e no TikTok. Use relatórios para identificar quais campanhas geram contatos e agendamentos.",
-    tags: ["Google", "Meta", "TikTok"],
+    tags: ["Google Ads", "Meta Ads", "TikTok Ads", "IA para anúncios", "Criativos com IA", "Automações"],
   },
 ];
 
@@ -233,14 +229,22 @@ function Paths() {
               <Reveal delay={i * 60} className="grid gap-4 py-8 md:grid-cols-12 md:gap-8 md:py-10">
                 <span className="f-wide text-5xl text-[var(--verm)] transition-transform duration-500 group-hover:translate-x-2 md:col-span-2 md:text-7xl">{p.n}</span>
                 <h3 className="f-wide text-2xl uppercase leading-[1] md:col-span-4 md:text-[28px]">{p.title}</h3>
-                <div className="md:col-span-6">
-                  <p className="leading-relaxed opacity-95">{p.body}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {p.tags.map((t) => (
-                      <span key={t} className="f-mono border border-[var(--paper)]/70 px-2 py-1 text-[11px] uppercase">{t}</span>
-                    ))}
-                  </div>
-                </div>
+                <ul className="flex flex-wrap content-start gap-3 md:col-span-6" aria-label={`Tecnologias para ${p.title.toLowerCase()}`}>
+                  {p.tags.map((t, tagIndex) => (
+                    <li
+                      key={t}
+                      className={`f-wide max-w-full border px-4 py-3 text-lg uppercase !leading-[1.15] md:text-[22px] ${
+                        [
+                          "border-[#FFE588] bg-[#FFE588] text-[var(--ink)]",
+                          "border-[var(--paper)] bg-[var(--paper)] text-[var(--ink)]",
+                          "border-[#BFEAF0] bg-[#BFEAF0] text-[var(--ink)]",
+                        ][tagIndex % 3]
+                      }`}
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
               </Reveal>
             </li>
           ))}
