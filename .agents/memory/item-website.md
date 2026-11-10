@@ -13,8 +13,8 @@ Ao final da página, deverá haver formulário de captação com nome, WhatsApp 
 
 A imagem da hero ainda não foi escolhida. O usuário considera um vídeo de fundo e pode criá-lo aqui; não gerar esse material sem orientação.
 
-Não iniciar a criação por enquanto; aguardar os materiais e a orientação do usuário.
+O usuário autorizou montar a página agora, deixando a hero sem vídeo. Ele enviará depois um vídeo de fundo para inserir ali.
 
-**Why:** O usuário pediu apenas para registrar essas informações e não fazer nada por ora.
+**Why:** O usuário inicialmente pediu para aguardar e depois autorizou explicitamente montar a página sem o vídeo.
 
-**How to apply:** Usar essas referências e requisitos quando o usuário autorizar a criação; não iniciar desenvolvimento nem gerar mídia por enquanto.
+**How to apply:** Montar com os materiais recebidos e manter a hero preparada para o vídeo futuro, sem gerar mídia substituta.

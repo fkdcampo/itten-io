@@ -1,6 +1,6 @@
-# [Project name]
+# Itten
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Website da Itten, começando pela página de inscrição do webinar “Tecnologia para um futuro mais humano”.
 
 ## Run & Operate
 
@@ -30,7 +30,13 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Landing page em português voltada a profissionais de saúde em geral, com formulário de inscrição por nome, WhatsApp e e-mail. As inscrições são armazenadas em PostgreSQL; não há envio automático de e-mail ou mensagens.
+
+- Frontend: `artifacts/itten` (rota `/`).
+- Captação: `POST /api/webinar/registrations`, definido no OpenAPI compartilhado.
+- Inscrições: tabela `webinar_registrations`, sem endpoint público de listagem.
+- O usuário enviará posteriormente o vídeo de fundo da hero. Não gerar mídia substituta.
+- Referência visual fornecida: https://sva.edu/admissions/learn-more-about-sva. Usar os logos da Itten, não os da SVA.
 
 ## User preferences
 

@@ -1,0 +1,437 @@
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { ArrowDownRight, ArrowRight, Check, Loader2 } from "lucide-react";
+import { useRegisterWebinar } from "@workspace/api-client-react";
+import logoBlack from "@/assets/itten-black.png";
+
+function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={`reveal ${inView ? "in" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+      {children}
+    </div>
+  );
+}
+
+function Logo({ white = false, className = "" }: { white?: boolean; className?: string }) {
+  return (
+    <span
+      role="img"
+      aria-label="Itten"
+      className={`logo ${white ? "logo-white" : ""} ${className}`}
+      style={{ ["--src" as string]: `url(${logoBlack})` }}
+    />
+  );
+}
+
+const DATE_LINE = "Quarta-feira, 18 de novembro de 2026, às 20h30 (horário de Brasília)";
+
+const PATHS = [
+  {
+    n: "01",
+    title: "Relacionamento e reativação",
+    body: "Use o CRM e agentes de IA para organizar retornos, acompanhar agendamentos e retomar o contato com ex-pacientes. Veja também como sistemas como a Videoreach ajudam a acompanhar a jornada do paciente conforme os protocolos da clínica.",
+    tags: ["CRM", "Agentes de IA", "Jornada"],
+  },
+  {
+    n: "02",
+    title: "Indicações de pacientes, colegas e amigos",
+    body: "Registre no CRM de onde veio cada indicação e automatize lembretes para que a equipe acompanhe o contato até o agendamento.",
+    tags: ["Origem", "Lembretes", "Agendamento"],
+  },
+  {
+    n: "03",
+    title: "Captação orgânica pelo site e pelas redes sociais",
+    body: "No site, use SEO, GEO e AIO para ajudar a clínica a ser encontrada nas buscas e nas respostas de IA. Nas redes sociais, use criativos com IA e automações para fazer social selling: iniciar conversas com quem interage, responder mensagens e encaminhar os contatos à equipe quando for preciso.",
+    tags: ["SEO · GEO · AIO", "Social selling"],
+  },
+  {
+    n: "04",
+    title: "Captação por anúncios digitais",
+    body: "Crie e teste anúncios no Google, no Meta e no TikTok. Use relatórios para identificar quais campanhas geram contatos e agendamentos.",
+    tags: ["Google", "Meta", "TikTok"],
+  },
+];
+
+const AUDIENCE = ["Médicos", "Biomédicos", "Gestores de clínicas", "Dentistas", "Fisioterapeutas", "Psicólogos", "Nutricionistas", "Enfermeiros", "Todos os profissionais de saúde"];
+
+function Header() {
+  return (
+    <header className="absolute inset-x-0 top-0 z-20 text-[var(--paper)]">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-5 md:px-10">
+        <a href="#top" aria-label="Itten — início" data-testid="link-home">
+          <Logo white className="w-20 md:w-24" />
+        </a>
+        <a href="#inscricao" className="btn-sq !py-2.5 hover:bg-[var(--paper)] hover:text-[var(--verm)]" data-testid="link-header-cta">
+          Inscreva-se <ArrowDownRight className="h-4 w-4" />
+        </a>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="top" className="relative overflow-hidden bg-[var(--verm)] text-[var(--paper)]">
+      {/* Graphic field — ready to host a background video later */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute -right-[12vw] top-[8%] h-[70vw] w-[70vw] max-h-[900px] max-w-[900px] rounded-full bg-[var(--teal)] mix-blend-multiply opacity-90 md:top-[-10%]" />
+        <div className="absolute bottom-0 left-0 h-[38%] w-[46%] bg-[var(--ink)] opacity-[.06]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(246,242,234,.18)_1px,transparent_1px)] bg-[size:12.5%_100%]" />
+      </div>
+      <div className="relative mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col justify-end px-5 pb-10 pt-28 md:px-10 md:pb-14">
+        <Reveal>
+          <p className="f-mono mb-6 text-xs uppercase md:text-sm">Webinar gratuito · Um evento Itten · Movido Lab</p>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 className="f-wide max-w-[13ch] text-[11vw] uppercase md:text-[7.6vw] xl:text-[112px]" data-testid="text-hero-title">
+            Tecnologia para um futuro mais humano
+          </h1>
+        </Reveal>
+        <div className="mt-10 grid gap-8 border-t border-[var(--paper)]/60 pt-6 md:grid-cols-12">
+          <Reveal className="md:col-span-6" delay={160}>
+            <p className="text-xl leading-snug md:text-2xl">
+              Como usar IA, CRM, automações e outras tecnologias para atrair mais pacientes e cuidar melhor de quem já confia em você
+            </p>
+          </Reveal>
+          <Reveal className="md:col-span-6 md:pl-8" delay={240}>
+            <p className="text-base leading-relaxed opacity-95">
+              Webinar gratuito com Francisco Del Campo, fundador da Agência de Marketing Itten, para profissionais de saúde e gestores de consultórios e clínicas.
+            </p>
+            <p className="f-mono mt-5 text-sm" data-testid="text-hero-date">{DATE_LINE}</p>
+            <a href="#inscricao" className="btn-sq mt-7 bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)] !border-[var(--paper)]" data-testid="link-hero-cta">
+              Quero me inscrever <ArrowRight className="h-4 w-4" />
+            </a>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function DateStrip() {
+  const items = ["18 · 11 · 2026", "20h30 Brasília", "Online e gratuito", "Itten · Movido Lab"];
+  const row = [...items, ...items, ...items, ...items];
+  return (
+    <div className="overflow-hidden border-y border-[var(--ink)] bg-[var(--paper)] py-4" aria-hidden>
+      <div className="marquee flex w-max gap-10 whitespace-nowrap">
+        {row.map((t, i) => (
+          <span key={i} className="f-wide flex items-center gap-10 text-2xl uppercase md:text-3xl">
+            {t}
+            <span className="inline-block h-3 w-3 bg-[var(--verm)]" />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Audience() {
+  return (
+    <section className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
+      <div className="grid gap-10 md:grid-cols-12">
+        <Reveal className="md:col-span-4">
+          <p className="f-mono text-xs uppercase text-[var(--teal)]">Para quem é</p>
+          <h2 className="f-wide mt-4 text-3xl uppercase md:text-4xl">Quem cuida de gente</h2>
+        </Reveal>
+        <Reveal className="md:col-span-8" delay={100}>
+          <p className="max-w-2xl text-lg leading-relaxed">
+            Para médicos, biomédicos, gestores de consultórios e clínicas e todos os profissionais de saúde que querem usar a tecnologia para ganhar tempo, ser encontrados e dedicar mais atenção a cada paciente.
+          </p>
+          <ul className="mt-8 flex flex-wrap gap-2">
+            {AUDIENCE.map((a, i) => (
+              <li
+                key={a}
+                className={`border border-[var(--ink)] px-3 py-1.5 text-sm ${i === AUDIENCE.length - 1 ? "bg-[var(--ink)] text-[var(--paper)]" : ""}`}
+                data-testid={`text-audience-${i}`}
+              >
+                {a}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Paths() {
+  return (
+    <section className="bg-[var(--teal)] text-[var(--paper)]">
+      <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
+        <div className="grid gap-8 md:grid-cols-12">
+          <Reveal className="md:col-span-7">
+            <h2 className="f-wide text-[9vw] uppercase md:text-6xl">Os 4 principais caminhos para captar e manter pacientes</h2>
+          </Reveal>
+          <Reveal className="md:col-span-5 md:pt-3" delay={100}>
+            <p className="text-lg leading-relaxed">
+              Uma clínica pode trazer de volta quem já passou por ela, receber indicações, ser encontrada nas buscas e nas redes ou alcançar novos públicos com anúncios. Neste webinar, você vai ver como aplicar a tecnologia em cada caminho, do primeiro contato ao acompanhamento do paciente.
+            </p>
+          </Reveal>
+        </div>
+        <ol className="mt-16 border-t border-[var(--paper)]">
+          {PATHS.map((p, i) => (
+            <li key={p.n} className="group border-b border-[var(--paper)]" data-testid={`card-path-${p.n}`}>
+              <Reveal delay={i * 60} className="grid gap-4 py-8 md:grid-cols-12 md:gap-8 md:py-10">
+                <span className="f-wide text-5xl text-[var(--verm)] transition-transform duration-500 group-hover:translate-x-2 md:col-span-2 md:text-7xl">{p.n}</span>
+                <h3 className="f-wide text-2xl uppercase leading-[1] md:col-span-4 md:text-[28px]">{p.title}</h3>
+                <div className="md:col-span-6">
+                  <p className="leading-relaxed opacity-95">{p.body}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {p.tags.map((t) => (
+                      <span key={t} className="f-mono border border-[var(--paper)]/70 px-2 py-1 text-[11px] uppercase">{t}</span>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function Speaker() {
+  return (
+    <section className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
+      <div className="grid gap-10 md:grid-cols-12">
+        <Reveal className="md:col-span-5">
+          <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--ink)] text-[var(--paper)]" aria-hidden>
+            <div className="absolute -left-1/4 bottom-[-20%] h-[90%] w-[120%] rounded-full bg-[var(--verm)]" />
+            <div className="absolute right-6 top-6 h-24 w-24 rounded-full border-[1.5px] border-[var(--paper)]" />
+            <span className="f-wide absolute bottom-6 left-6 text-[22vw] leading-[.8] md:text-[150px]">FDC</span>
+          </div>
+        </Reveal>
+        <Reveal className="md:col-span-7 md:pl-6" delay={100}>
+          <p className="f-mono text-xs uppercase text-[var(--verm)]">Quem conduz</p>
+          <h2 className="f-wide mt-4 text-4xl uppercase md:text-6xl">Sobre Francisco Del Campo</h2>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed">
+            Fundador da Itten, Francisco Del Campo é engenheiro formado pelo ITA, com mestrado em Administração e Marketing pela FEA-USP. Atuou na GE Healthcare, na Lumenis e em outras empresas, foi professor da ESPM e tem experiência direta em gestão e marketing de clínicas médicas.
+          </p>
+          <dl className="mt-10 grid grid-cols-2 border-t border-[var(--ink)] text-sm">
+            {[
+              ["Formação", "Engenharia · ITA"],
+              ["Mestrado", "Adm. e Marketing · FEA-USP"],
+              ["Indústria", "GE Healthcare · Lumenis"],
+              ["Docência", "ESPM"],
+            ].map(([k, v]) => (
+              <div key={k} className="border-b border-[var(--ink)] py-4 pr-4">
+                <dt className="f-mono text-[11px] uppercase text-[var(--teal)]">{k}</dt>
+                <dd className="mt-1 font-medium">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const PHONE_RE = /^[+()\d\s-]{10,25}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type Errors = Partial<Record<"name" | "whatsapp" | "email" | "consent", string>>;
+
+function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
+  return (
+    <div>
+      <label htmlFor={id} className="f-mono text-xs uppercase">{label}</label>
+      {children}
+      {error && (
+        <p id={`${id}-error`} className="mt-1.5 text-sm font-medium text-[var(--paper)] bg-[var(--ink)] inline-block px-2 py-0.5" data-testid={`error-${id}`}>
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function RegistrationForm() {
+  const reg = useRegisterWebinar();
+  const [name, setName] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [website, setWebsite] = useState("");
+  const [errors, setErrors] = useState<Errors>({});
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [done, setDone] = useState<string | null>(null);
+
+  const validate = (): Errors => {
+    const e: Errors = {};
+    const n = name.trim();
+    if (n.length < 2) e.name = "Informe seu nome completo.";
+    else if (n.length > 160) e.name = "Nome muito longo.";
+    const w = whatsapp.trim();
+    if (!PHONE_RE.test(w) || w.replace(/\D/g, "").length < 10 || w.replace(/\D/g, "").length > 15) e.whatsapp = "Informe um WhatsApp válido, com DDD.";
+    const m = email.trim();
+    if (!EMAIL_RE.test(m) || m.length > 254) e.email = "Informe um e-mail válido.";
+    if (!consent) e.consent = "É preciso autorizar o contato sobre o webinar.";
+    return e;
+  };
+
+  const onSubmit = async (ev: FormEvent) => {
+    ev.preventDefault();
+    setServerError(null);
+    const e = validate();
+    setErrors(e);
+    if (Object.keys(e).length) {
+      const first = Object.keys(e)[0];
+      document.getElementById(`f-${first}`)?.focus();
+      return;
+    }
+    try {
+      const res = await reg.mutateAsync({
+        data: { name: name.trim(), whatsapp: whatsapp.trim(), email: email.trim(), consent: true, website },
+      });
+      if (res.success) setDone(res.message || "Inscrição registrada.");
+      else setServerError(res.message || "Não foi possível concluir a inscrição. Tente novamente.");
+    } catch {
+      setServerError("Não foi possível concluir a inscrição agora. Verifique sua conexão e tente novamente.");
+    }
+  };
+
+  const inputCls =
+    "mt-2 block w-full border-0 border-b-[1.5px] border-[var(--paper)] bg-transparent px-0 py-3 text-lg text-[var(--paper)] placeholder:text-[var(--paper)]/55 focus:outline-none focus:border-[var(--ink)] focus-visible:ring-0";
+
+  if (done) {
+    return (
+      <div role="status" aria-live="polite" className="border-[1.5px] border-[var(--paper)] p-8 md:p-10" data-testid="status-success">
+        <span className="flex h-14 w-14 items-center justify-center bg-[var(--paper)] text-[var(--verm)]">
+          <Check className="h-7 w-7" />
+        </span>
+        <h3 className="f-wide mt-6 text-3xl uppercase">Inscrição confirmada</h3>
+        <p className="mt-4 text-lg leading-relaxed">{done}</p>
+        <p className="f-mono mt-6 text-sm">{DATE_LINE}</p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} noValidate className="space-y-7" aria-describedby={serverError ? "form-error" : undefined}>
+      <Field id="f-name" label="Nome" error={errors.name}>
+        <input id="f-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder="Seu nome completo" aria-invalid={!!errors.name} aria-describedby={errors.name ? "f-name-error" : undefined} maxLength={160} data-testid="input-name" />
+      </Field>
+      <Field id="f-whatsapp" label="WhatsApp" error={errors.whatsapp}>
+        <input id="f-whatsapp" type="tel" inputMode="tel" autoComplete="tel" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className={inputCls} placeholder="(11) 91234-5678" aria-invalid={!!errors.whatsapp} aria-describedby={errors.whatsapp ? "f-whatsapp-error" : undefined} maxLength={25} data-testid="input-whatsapp" />
+      </Field>
+      <Field id="f-email" label="E-mail" error={errors.email}>
+        <input id="f-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} placeholder="voce@clinica.com.br" aria-invalid={!!errors.email} aria-describedby={errors.email ? "f-email-error" : undefined} maxLength={254} data-testid="input-email" />
+      </Field>
+      <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="f-website">Website</label>
+        <input id="f-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+      </div>
+      <div>
+        <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+          <input id="f-consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer appearance-none border-[1.5px] border-[var(--paper)] checked:bg-[var(--paper)] checked:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23FF3716%22 stroke-width=%223.5%22><path d=%22M5 12l5 5L20 7%22/></svg>')] bg-center bg-no-repeat focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]" aria-invalid={!!errors.consent} aria-describedby={errors.consent ? "f-consent-error" : undefined} data-testid="checkbox-consent" />
+          <span>Autorizo a Itten a entrar em contato por WhatsApp e e-mail exclusivamente sobre este webinar.</span>
+        </label>
+        {errors.consent && (
+          <p id="f-consent-error" className="mt-1.5 inline-block bg-[var(--ink)] px-2 py-0.5 text-sm font-medium" data-testid="error-f-consent">{errors.consent}</p>
+        )}
+      </div>
+      {serverError && (
+        <div id="form-error" role="alert" className="border-[1.5px] border-[var(--ink)] bg-[var(--ink)] p-4 text-sm" data-testid="status-error">
+          {serverError}
+        </div>
+      )}
+      <button type="submit" disabled={reg.isPending} className="btn-sq w-full justify-center bg-[var(--ink)] !border-[var(--ink)] py-5 text-[var(--paper)] hover:bg-[var(--paper)] hover:text-[var(--ink)] disabled:cursor-wait disabled:opacity-80" data-testid="button-submit">
+        {reg.isPending ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" /> Enviando inscrição
+          </>
+        ) : (
+          <>
+            Quero me inscrever <ArrowRight className="h-4 w-4" />
+          </>
+        )}
+      </button>
+    </form>
+  );
+}
+
+function Register() {
+  return (
+    <section id="inscricao" className="scroll-mt-0 bg-[var(--verm)] text-[var(--paper)]">
+      <div className="mx-auto grid max-w-[1440px] gap-14 px-5 py-20 md:grid-cols-12 md:px-10 md:py-28">
+        <Reveal className="md:col-span-6">
+          <p className="f-mono text-xs uppercase">Inscrição gratuita</p>
+          <h2 className="f-wide mt-4 text-[11vw] uppercase md:text-7xl">Participe do webinar gratuito</h2>
+          <div className="mt-10 grid grid-cols-3 border-t border-[var(--paper)]">
+            {[["Quarta", "18 nov"], ["Horário", "20h30"], ["Fuso", "Brasília"]].map(([k, v]) => (
+              <div key={k} className="border-b border-r border-[var(--paper)] py-4 pr-3 last:border-r-0 [&:not(:first-child)]:pl-3">
+                <p className="f-mono text-[11px] uppercase opacity-90">{k}</p>
+                <p className="f-wide mt-2 text-xl md:text-2xl">{v}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-base">{DATE_LINE}</p>
+          <p className="f-mono mt-2 text-xs uppercase">Um evento Itten · Movido Lab</p>
+        </Reveal>
+        <Reveal className="md:col-span-6 md:pl-8" delay={120}>
+          <RegistrationForm />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <footer className="bg-[var(--ink)] text-[var(--paper)]">
+      <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-10">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Logo white className="w-40 md:w-56" />
+          </div>
+          <div className="md:col-span-7">
+            <h2 className="f-wide text-3xl uppercase md:text-4xl">Sobre a Itten</h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed opacity-90">
+              A Itten é uma agência de growth marketing especializada em saúde. Atua no Brasil e em Portugal com estratégias de captação, CRM, agentes de IA, sites e conteúdo.
+            </p>
+            <a href="#inscricao" className="btn-sq mt-8 hover:bg-[var(--verm)] hover:!border-[var(--verm)]" data-testid="link-footer-cta">
+              Quero me inscrever <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+        <div className="f-mono mt-20 flex flex-col justify-between gap-3 border-t border-[var(--paper)]/30 pt-6 text-xs uppercase opacity-80 md:flex-row">
+          <span>itten.io</span>
+          <span>Brasil · Portugal</span>
+          <span>Itten · Movido Lab — 2026</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function Landing() {
+  return (
+    <main className="min-h-[100dvh] bg-[var(--paper)] text-[var(--ink)]">
+      <Header />
+      <Hero />
+      <DateStrip />
+      <Audience />
+      <Paths />
+      <Speaker />
+      <Register />
+      <About />
+    </main>
+  );
+}

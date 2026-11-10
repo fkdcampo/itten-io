@@ -24,8 +24,60 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /webinar/registrations:
+    post:
+      operationId: registerWebinar
+      summary: Inscrever-se no webinar
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegistrationInput"
+      responses:
+        "201":
+          description: Inscrição registrada
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegistrationResult"
+        "400":
+          description: Dados inválidos
+        "429":
+          description: Muitas tentativas
+        "500":
+          description: Falha ao salvar inscrição
 components:
   schemas:
+    RegistrationInput:
+      type: object
+      required: [name, whatsapp, email, consent]
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 160
+        whatsapp:
+          type: string
+          minLength: 10
+          maxLength: 25
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        consent:
+          type: boolean
+        website:
+          type: string
+          maxLength: 0
+    RegistrationResult:
+      type: object
+      required: [success, message]
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
     HealthStatus:
       type: object
       properties:

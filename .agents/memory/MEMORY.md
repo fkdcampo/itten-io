@@ -1,1 +1,1 @@
-- [Website da Item](item-website.md) — landing page como aba do novo website; aguardar logo, texto, materiais e orientação para começar.
+- [Website da Itten](item-website.md) — referência SVA, público de saúde e requisitos da landing; vídeo da hero será enviado depois.
