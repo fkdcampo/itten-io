@@ -5,6 +5,8 @@ import logoBlack from "@/assets/itten-black.png";
 import franciscoPhoto from "@/assets/francisco-del-campo.png";
 import { getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js";
 import { CountrySelect } from "@/components/country-select";
+import { WhatsAppContact } from "@/components/whatsapp-contact";
+import { prepareWhatsAppConfirmation, WHATSAPP_CONFIRMATION_URL } from "@/lib/whatsapp";
 
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -76,6 +78,7 @@ function Header() {
         <a href="#top" aria-label="Itten — início" data-testid="link-home">
           <Logo white className="w-40 md:w-56" />
         </a>
+        <WhatsAppContact className="f-mono text-xs underline-offset-4 hover:underline md:text-sm" />
       </div>
     </header>
   );
@@ -138,7 +141,7 @@ function Hero() {
       </div>
       <button
         type="button"
-        className="absolute bottom-3 right-5 z-10 border border-[var(--paper)]/60 bg-[var(--ink)]/40 px-3 py-1 text-xs text-[var(--paper)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="absolute bottom-3 left-5 z-10 border border-[var(--paper)]/60 bg-[var(--ink)]/40 px-3 py-1 text-xs text-[var(--paper)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         onClick={() => {
           const video = videoRef.current;
           if (!video) return;
@@ -338,6 +341,7 @@ function RegistrationForm() {
 
   const onSubmit = async (ev: FormEvent) => {
     ev.preventDefault();
+    if (reg.isPending) return;
     setServerError(null);
     const e = validate();
     setErrors(e);
@@ -346,13 +350,20 @@ function RegistrationForm() {
       document.getElementById(`f-${first}`)?.focus();
       return;
     }
+    const confirmation = prepareWhatsAppConfirmation();
     try {
       const res = await reg.mutateAsync({
         data: { name: name.trim(), profession: profession.trim(), whatsapp: whatsapp.trim(), country, email: email.trim(), consent: true, website },
       });
-      if (res.success) setDone(res.message || "Inscrição registrada.");
-      else setServerError(res.message || "Não foi possível concluir a inscrição. Tente novamente.");
+      if (res.success) {
+        setDone(res.message || "Inscrição registrada.");
+        confirmation.confirm();
+      } else {
+        confirmation.cancel();
+        setServerError(res.message || "Não foi possível concluir a inscrição. Tente novamente.");
+      }
     } catch {
+      confirmation.cancel();
       setServerError("Não foi possível concluir a inscrição agora. Verifique sua conexão e tente novamente.");
     }
   };
@@ -368,6 +379,13 @@ function RegistrationForm() {
         </span>
         <h3 className="f-wide mt-6 text-3xl uppercase">Inscrição confirmada</h3>
         <p className="mt-4 text-lg leading-relaxed">{done}</p>
+        <p className="mt-5 text-base leading-relaxed">
+          No WhatsApp, toque em Enviar para mandar “Confirmo minha inscrição” à Itten.
+          Se a conversa não abriu, use o botão abaixo.
+        </p>
+        <a href={WHATSAPP_CONFIRMATION_URL} target="_blank" rel="noopener noreferrer" className="btn-sq mt-5 bg-[var(--paper)] text-[var(--ink)]" data-testid="link-whatsapp-confirmation">
+          Confirmar pelo WhatsApp <ArrowRight className="h-4 w-4" />
+        </a>
         <p className="f-mono mt-6 text-sm">{DATE_LINE}</p>
       </div>
     );
@@ -419,6 +437,9 @@ function RegistrationForm() {
           </>
         )}
       </button>
+      <p className="text-sm leading-relaxed opacity-90">
+        Após o envio da inscrição, o WhatsApp abrirá com a mensagem “Confirmo minha inscrição” pronta para você enviar.
+      </p>
     </form>
   );
 }
@@ -465,6 +486,9 @@ function About() {
             <a href="#inscricao" className="btn-sq mt-8 hover:bg-[var(--verm)] hover:!border-[var(--verm)]" data-testid="link-footer-cta">
               Quero me inscrever <ArrowRight className="h-4 w-4" />
             </a>
+            <div className="mt-6">
+              <WhatsAppContact className="text-sm underline-offset-4 hover:underline md:text-base" />
+            </div>
           </div>
         </div>
         <div className="f-mono mt-20 flex flex-col justify-between gap-3 border-t border-[var(--paper)]/30 pt-6 text-xs uppercase opacity-80 md:flex-row">
@@ -488,6 +512,7 @@ export default function Landing() {
       <Speaker />
       <Register />
       <About />
+      <WhatsAppContact floating />
     </main>
   );
 }

@@ -34,6 +34,8 @@ Landing page em português voltada a profissionais de saúde em geral, com formu
 
 O formulário encaminha os campos `name`, `whatsapp` (número internacional, somente dígitos), `country` (código ISO, como BR ou PT), `email` e `profession` ao webhook da Kinbox pelo servidor. O país é selecionado antes do telefone, com Brasil (+55) como padrão; os números são interpretados e validados conforme o país. Configurar `KINBOX_WEBHOOK_URL` em Secrets; nunca incluir seu valor no frontend ou nos logs. Automações posteriores dependem do cenário configurado e publicado na Kinbox. A confirmação de sucesso só aparece após o webhook aceitar o envio; falhas preservam o registro e exibem aviso para tentar novamente.
 
+Os CTAs “Quero me inscrever” devem levar ao formulário, nunca diretamente ao WhatsApp. Só após a resposta de sucesso da inscrição e do webhook, abrir a conversa com a mensagem exata “Confirmo minha inscrição” preenchida. O visitante ainda precisa enviá-la no WhatsApp; manter um link manual na tela de sucesso caso o navegador bloqueie a abertura. Os contatos de atendimento no topo, rodapé e botão flutuante são separados do fluxo de inscrição.
+
 - Frontend: `artifacts/itten` (rota `/`).
 - Captação: `POST /api/webinar/registrations`, definido no OpenAPI compartilhado.
 - Inscrições: tabela `webinar_registrations`, sem endpoint público de listagem.
