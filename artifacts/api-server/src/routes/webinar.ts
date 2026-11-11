@@ -2,6 +2,7 @@ import { Router, type IRouter } from "express";
 import { RegisterWebinarBody, RegisterWebinarResponse } from "@workspace/api-zod";
 import { db, webinarRegistrations } from "@workspace/db";
 import { sendRegistrationToKinbox } from "../lib/kinbox";
+import { normalizeRegistrationPhone } from "../lib/registration-phone";
 
 const router: IRouter = Router();
 const attempts = new Map<string, { count: number; until: number }>();
@@ -22,25 +23,26 @@ router.post("/webinar/registrations", async (req, res): Promise<void> => {
 
   const parsed = RegisterWebinarBody.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: "Confira seu nome, profissão, WhatsApp e e-mail." });
+    res.status(400).json({ error: "Confira seu nome, profissão, país, WhatsApp e e-mail." });
     return;
   }
   const data = parsed.data;
   const name = data.name.trim();
   const email = data.email.trim().toLowerCase();
-  const whatsapp = data.whatsapp.replace(/\D/g, "");
+  const country = data.country;
+  const whatsapp = normalizeRegistrationPhone(data.whatsapp, country);
   const profession = data.profession.trim();
-  if (name.length < 2 || profession.length < 2 || whatsapp.length < 10 || whatsapp.length > 15 || !data.consent) {
+  if (name.length < 2 || profession.length < 2 || !whatsapp || !data.consent) {
     res.status(400).json({ error: "Informe dados válidos e autorize o contato sobre o webinar." });
     return;
   }
 
   try {
     await db.insert(webinarRegistrations).values({
-      name, email, whatsapp, profession, consent: true,
-    }).onConflictDoUpdate({ target: webinarRegistrations.email, set: { profession } });
+      name, email, whatsapp, country, profession, consent: true,
+    }).onConflictDoUpdate({ target: webinarRegistrations.email, set: { profession, country, whatsapp } });
     try {
-      await sendRegistrationToKinbox({ name, whatsapp, email, profession });
+      await sendRegistrationToKinbox({ name, whatsapp, country, email, profession });
     } catch {
       // Never log the webhook URL, its response body, or the contact's personal data.
       req.log.error("Inscrição salva, mas o envio para Kinbox falhou");

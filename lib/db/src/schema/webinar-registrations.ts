@@ -6,6 +6,7 @@ export const webinarRegistrations = pgTable("webinar_registrations", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
   whatsapp: text("whatsapp").notNull(),
+  country: text("country"),
   email: text("email").notNull().unique(),
   profession: text("profession"),
   consent: boolean("consent").notNull(),

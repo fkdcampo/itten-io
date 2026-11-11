@@ -29,9 +29,10 @@ export const HealthCheckResponse = zod.object({
 export const registerWebinarBodyNameMin = 2;
 export const registerWebinarBodyNameMax = 160;
 
-export const registerWebinarBodyWhatsappMin = 10;
+export const registerWebinarBodyWhatsappMin = 6;
 export const registerWebinarBodyWhatsappMax = 25;
 
+export const registerWebinarBodyCountryRegExp = new RegExp('^[A-Z]{2}$');
 export const registerWebinarBodyEmailMax = 254;
 
 export const registerWebinarBodyProfessionMin = 2;
@@ -44,6 +45,7 @@ export const registerWebinarBodyWebsiteMax = 0;
 export const RegisterWebinarBody = zod.object({
   "name": zod.string().min(registerWebinarBodyNameMin).max(registerWebinarBodyNameMax),
   "whatsapp": zod.string().min(registerWebinarBodyWhatsappMin).max(registerWebinarBodyWhatsappMax),
+  "country": zod.string().regex(registerWebinarBodyCountryRegExp),
   "email": zod.string().email().max(registerWebinarBodyEmailMax),
   "profession": zod.string().min(registerWebinarBodyProfessionMin).max(registerWebinarBodyProfessionMax),
   "consent": zod.boolean(),

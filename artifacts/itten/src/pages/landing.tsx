@@ -3,6 +3,8 @@ import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { useRegisterWebinar } from "@workspace/api-client-react";
 import logoBlack from "@/assets/itten-black.png";
 import franciscoPhoto from "@/assets/francisco-del-campo.png";
+import { getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js";
+import { CountrySelect } from "@/components/country-select";
 
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -284,7 +286,6 @@ function Speaker() {
   );
 }
 
-const PHONE_RE = /^[+()\d\s-]{10,25}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Errors = Partial<Record<"name" | "profession" | "whatsapp" | "email" | "consent", string>>;
@@ -308,6 +309,7 @@ function RegistrationForm() {
   const [name, setName] = useState("");
   const [profession, setProfession] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [country, setCountry] = useState<CountryCode>("BR");
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
@@ -324,7 +326,10 @@ function RegistrationForm() {
     if (p.length < 2) e.profession = "Informe sua profissão.";
     else if (p.length > 120) e.profession = "Profissão muito longa.";
     const w = whatsapp.trim();
-    if (!PHONE_RE.test(w) || w.replace(/\D/g, "").length < 10 || w.replace(/\D/g, "").length > 15) e.whatsapp = "Informe um WhatsApp válido, com DDD.";
+    const phone = parsePhoneNumberFromString(w, { defaultCountry: country, extract: false });
+    if (!phone?.isPossible() || phone.countryCallingCode !== getCountryCallingCode(country)) {
+      e.whatsapp = "Informe um celular/WhatsApp válido para o país selecionado, com código de área.";
+    }
     const m = email.trim();
     if (!EMAIL_RE.test(m) || m.length > 254) e.email = "Informe um e-mail válido.";
     if (!consent) e.consent = "É preciso autorizar o contato sobre o webinar.";
@@ -343,7 +348,7 @@ function RegistrationForm() {
     }
     try {
       const res = await reg.mutateAsync({
-        data: { name: name.trim(), profession: profession.trim(), whatsapp: whatsapp.trim(), email: email.trim(), consent: true, website },
+        data: { name: name.trim(), profession: profession.trim(), whatsapp: whatsapp.trim(), country, email: email.trim(), consent: true, website },
       });
       if (res.success) setDone(res.message || "Inscrição registrada.");
       else setServerError(res.message || "Não foi possível concluir a inscrição. Tente novamente.");
@@ -376,9 +381,12 @@ function RegistrationForm() {
       <Field id="f-profession" label="Profissão" error={errors.profession}>
         <input id="f-profession" autoComplete="organization-title" value={profession} onChange={(e) => setProfession(e.target.value)} className={inputCls} placeholder="Qual é a sua profissão?" required aria-invalid={!!errors.profession} aria-describedby={errors.profession ? "f-profession-error" : undefined} maxLength={120} data-testid="input-profession" />
       </Field>
-      <Field id="f-whatsapp" label="WhatsApp" error={errors.whatsapp}>
-        <input id="f-whatsapp" type="tel" inputMode="tel" autoComplete="tel" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className={inputCls} placeholder="(11) 91234-5678" aria-invalid={!!errors.whatsapp} aria-describedby={errors.whatsapp ? "f-whatsapp-error" : undefined} maxLength={25} data-testid="input-whatsapp" />
-      </Field>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <CountrySelect value={country} onChange={setCountry} className={`${inputCls} w-full min-w-0 pr-4 text-base`} />
+        <Field id="f-whatsapp" label="Celular/WhatsApp" error={errors.whatsapp}>
+          <input id="f-whatsapp" type="tel" inputMode="tel" autoComplete="tel-national" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className={inputCls} placeholder={country === "BR" ? "(11) 91234-5678" : country === "PT" ? "912 345 678" : "Número com código de área"} aria-invalid={!!errors.whatsapp} aria-describedby={errors.whatsapp ? "f-whatsapp-error" : undefined} maxLength={25} data-testid="input-whatsapp" />
+        </Field>
+      </div>
       <Field id="f-email" label="E-mail" error={errors.email}>
         <input id="f-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} placeholder="voce@clinica.com.br" aria-invalid={!!errors.email} aria-describedby={errors.email ? "f-email-error" : undefined} maxLength={254} data-testid="input-email" />
       </Field>

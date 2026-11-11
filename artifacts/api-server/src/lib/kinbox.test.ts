@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { sendRegistrationToKinbox } from "./kinbox.ts";
 
 const endpoint = "https://webhook.kinbox.com.br/v3/inbound/test";
-const contact = { name: "Teste técnico", whatsapp: "5511999990000", email: "test@example.invalid", profession: "Fisioterapeuta" };
+const contact = { name: "Teste técnico", whatsapp: "5511999990000", country: "BR", email: "test@example.invalid", profession: "Fisioterapeuta" };
 
 test("sends contact fields including profession via server POST", async () => {
   let calls = 0;

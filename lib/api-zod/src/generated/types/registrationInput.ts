@@ -13,10 +13,12 @@ export interface RegistrationInput {
      */
   name: string;
   /**
-     * @minLength 10
+     * @minLength 6
      * @maxLength 25
      */
   whatsapp: string;
+  /** @pattern ^[A-Z]{2}$ */
+  country: string;
   /** @maxLength 254 */
   email: string;
   /**
