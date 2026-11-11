@@ -134,7 +134,7 @@ function Hero() {
         <div className="mt-10 border-t border-[var(--paper)]/60 pt-6">
           <Reveal className="max-w-5xl" delay={160}>
             <p className="f-wide text-2xl !leading-[1.2] text-[#F5E5A8] md:text-4xl">
-              Como usar IA, CRM, automações e outras tecnologias para atrair mais pacientes e cuidar melhor de quem já confia em você
+              Como usar IA, CRM, automações e outras tecnologias para atrair mais pacientes e para cuidar melhor de quem já confia em você
             </p>
           </Reveal>
         </div>
