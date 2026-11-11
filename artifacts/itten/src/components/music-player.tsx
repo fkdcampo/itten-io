@@ -44,11 +44,11 @@ export function MusicPlayer() {
         onClick={() => void toggle()}
         disabled={loading}
         aria-pressed={playing}
-        className="inline-flex min-h-11 items-center gap-3 border border-[var(--paper)]/70 bg-[var(--ink)]/30 px-4 py-3 text-sm text-[var(--paper)] transition-colors hover:bg-[var(--ink)]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-70"
+        className="inline-flex min-h-11 max-w-full items-center gap-3 border border-[var(--teal)] bg-[var(--teal)] px-4 py-3 text-left text-sm font-semibold uppercase text-white transition-colors hover:bg-[#17677D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-70 [&>svg]:shrink-0"
         data-testid="button-music"
       >
         {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : playing ? <Pause className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4" aria-hidden />}
-        {loading ? "Carregando música…" : playing ? "Pausar a música" : "Ouvir a música"}
+        {loading ? "Carregando música…" : playing ? "Pausar a música" : "Ouça a música feita para os donos de clínica"}
       </button>
       {error && <p role="alert" className="mt-2 text-sm">Não foi possível tocar a música. Tente novamente.</p>}
     </div>
