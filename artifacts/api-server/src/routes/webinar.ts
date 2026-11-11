@@ -1,6 +1,7 @@
 import { Router, type IRouter } from "express";
 import { RegisterWebinarBody, RegisterWebinarResponse } from "@workspace/api-zod";
 import { db, webinarRegistrations } from "@workspace/db";
+import { sendRegistrationToKinbox } from "../lib/kinbox";
 
 const router: IRouter = Router();
 const attempts = new Map<string, { count: number; until: number }>();
@@ -37,6 +38,17 @@ router.post("/webinar/registrations", async (req, res): Promise<void> => {
     await db.insert(webinarRegistrations).values({
       name, email, whatsapp, consent: true,
     }).onConflictDoNothing({ target: webinarRegistrations.email });
+    try {
+      await sendRegistrationToKinbox({ name, whatsapp, email });
+    } catch {
+      // Never log the webhook URL, its response body, or the contact's personal data.
+      req.log.error("Inscrição salva, mas o envio para Kinbox falhou");
+      res.status(201).json(RegisterWebinarResponse.parse({
+        success: false,
+        message: "Seus dados foram salvos, mas não foi possível concluir o envio da inscrição. Aguarde alguns instantes e tente novamente.",
+      }));
+      return;
+    }
     res.status(201).json(RegisterWebinarResponse.parse({
       success: true,
       message: "Inscrição registrada! Nos vemos no dia 24 de novembro, às 19h30 (horário de Brasília).",
