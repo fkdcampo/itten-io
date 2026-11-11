@@ -19,13 +19,15 @@ const storage = new Storage({
 
 const router: IRouter = Router();
 
-// Only this public website asset is exposed, never arbitrary storage paths.
-router.get("/webinar/hero-video", async (req, res): Promise<void> => {
+// Only these public website assets are exposed, never arbitrary storage paths.
+router.get(["/webinar/hero-video", "/webinar/music"], async (req, res): Promise<void> => {
+  const isMusic = req.path === "/webinar/music";
   try {
     const root = process.env.PUBLIC_OBJECT_SEARCH_PATHS?.split(",")[0]?.trim().replace(/^\/+/, "");
     if (!root || !root.includes("/")) throw new Error("Public asset storage is not configured");
     const slash = root.indexOf("/");
-    const file = storage.bucket(root.slice(0, slash)).file(`${root.slice(slash + 1)}/itten/hero-background.mp4`);
+    const asset = isMusic ? "quem-vai-te-encontrar-128.mp3" : "hero-background.mp4";
+    const file = storage.bucket(root.slice(0, slash)).file(`${root.slice(slash + 1)}/itten/${asset}`);
     const [metadata] = await file.getMetadata();
     const size = Number(metadata.size);
     let start = 0;
@@ -52,7 +54,7 @@ router.get("/webinar/hero-video", async (req, res): Promise<void> => {
       res.status(206).setHeader("Content-Range", `bytes ${start}-${end}/${size}`);
     }
     res.set({
-      "Content-Type": "video/mp4",
+      "Content-Type": isMusic ? "audio/mpeg" : "video/mp4",
       "Content-Length": String(end - start + 1),
       "Accept-Ranges": "bytes",
       "Cache-Control": "public, max-age=86400",
@@ -64,13 +66,13 @@ router.get("/webinar/hero-video", async (req, res): Promise<void> => {
     const stream = file.createReadStream({ start, end });
     res.on("close", () => stream.destroy());
     stream.on("error", () => {
-      req.log.error("Failed to stream hero video");
+      req.log.error({ asset }, "Failed to stream website media");
       if (!res.headersSent) res.status(502).end();
       else res.destroy();
     });
     stream.pipe(res);
   } catch {
-    req.log.error("Hero video is unavailable");
+    req.log.error({ isMusic }, "Website media is unavailable");
     res.status(502).end();
   }
 });

@@ -6,6 +6,7 @@ import franciscoPhoto from "@/assets/francisco-del-campo.png";
 import { getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js";
 import { CountrySelect } from "@/components/country-select";
 import { WhatsAppContact } from "@/components/whatsapp-contact";
+import { MusicPlayer } from "@/components/music-player";
 import { prepareWhatsAppConfirmation, buildWhatsAppConfirmationUrl } from "@/lib/whatsapp";
 
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
@@ -136,6 +137,7 @@ function Hero() {
             <p className="f-wide text-2xl !leading-[1.2] text-[#F5E5A8] md:text-4xl">
               Como usar IA, CRM, automações e outras tecnologias para atrair mais pacientes e para cuidar melhor de quem já confia em você
             </p>
+            <MusicPlayer />
           </Reveal>
         </div>
       </div>

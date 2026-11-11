@@ -3,6 +3,7 @@
 # compiled output
 /generated-artifacts/
 /attached_assets/*1794337902720.mp4
+/attached_assets/*1794419767248.mp3
 dist
 tmp
 out-tsc
