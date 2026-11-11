@@ -19,6 +19,11 @@ export interface RegistrationInput {
   whatsapp: string;
   /** @maxLength 254 */
   email: string;
+  /**
+     * @minLength 2
+     * @maxLength 120
+     */
+  profession: string;
   consent: boolean;
   /** @maxLength 0 */
   website?: string;

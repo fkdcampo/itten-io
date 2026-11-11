@@ -287,7 +287,7 @@ function Speaker() {
 const PHONE_RE = /^[+()\d\s-]{10,25}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-type Errors = Partial<Record<"name" | "whatsapp" | "email" | "consent", string>>;
+type Errors = Partial<Record<"name" | "profession" | "whatsapp" | "email" | "consent", string>>;
 
 function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
   return (
@@ -306,6 +306,7 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
 function RegistrationForm() {
   const reg = useRegisterWebinar();
   const [name, setName] = useState("");
+  const [profession, setProfession] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
@@ -319,6 +320,9 @@ function RegistrationForm() {
     const n = name.trim();
     if (n.length < 2) e.name = "Informe seu nome completo.";
     else if (n.length > 160) e.name = "Nome muito longo.";
+    const p = profession.trim();
+    if (p.length < 2) e.profession = "Informe sua profissão.";
+    else if (p.length > 120) e.profession = "Profissão muito longa.";
     const w = whatsapp.trim();
     if (!PHONE_RE.test(w) || w.replace(/\D/g, "").length < 10 || w.replace(/\D/g, "").length > 15) e.whatsapp = "Informe um WhatsApp válido, com DDD.";
     const m = email.trim();
@@ -339,7 +343,7 @@ function RegistrationForm() {
     }
     try {
       const res = await reg.mutateAsync({
-        data: { name: name.trim(), whatsapp: whatsapp.trim(), email: email.trim(), consent: true, website },
+        data: { name: name.trim(), profession: profession.trim(), whatsapp: whatsapp.trim(), email: email.trim(), consent: true, website },
       });
       if (res.success) setDone(res.message || "Inscrição registrada.");
       else setServerError(res.message || "Não foi possível concluir a inscrição. Tente novamente.");
@@ -368,6 +372,9 @@ function RegistrationForm() {
     <form onSubmit={onSubmit} noValidate className="space-y-7" aria-describedby={serverError ? "form-error" : undefined}>
       <Field id="f-name" label="Nome" error={errors.name}>
         <input id="f-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder="Seu nome completo" aria-invalid={!!errors.name} aria-describedby={errors.name ? "f-name-error" : undefined} maxLength={160} data-testid="input-name" />
+      </Field>
+      <Field id="f-profession" label="Profissão" error={errors.profession}>
+        <input id="f-profession" autoComplete="organization-title" value={profession} onChange={(e) => setProfession(e.target.value)} className={inputCls} placeholder="Qual é a sua profissão?" required aria-invalid={!!errors.profession} aria-describedby={errors.profession ? "f-profession-error" : undefined} maxLength={120} data-testid="input-profession" />
       </Field>
       <Field id="f-whatsapp" label="WhatsApp" error={errors.whatsapp}>
         <input id="f-whatsapp" type="tel" inputMode="tel" autoComplete="tel" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className={inputCls} placeholder="(11) 91234-5678" aria-invalid={!!errors.whatsapp} aria-describedby={errors.whatsapp ? "f-whatsapp-error" : undefined} maxLength={25} data-testid="input-whatsapp" />

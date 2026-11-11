@@ -69,7 +69,7 @@ components:
   schemas:
     RegistrationInput:
       type: object
-      required: [name, whatsapp, email, consent]
+      required: [name, whatsapp, email, profession, consent]
       properties:
         name:
           type: string
@@ -83,6 +83,10 @@ components:
           type: string
           format: email
           maxLength: 254
+        profession:
+          type: string
+          minLength: 2
+          maxLength: 120
         consent:
           type: boolean
         website:

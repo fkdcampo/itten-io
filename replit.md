@@ -32,7 +32,7 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 Landing page em português voltada a profissionais de saúde em geral, com formulário de inscrição por nome, WhatsApp e e-mail. As inscrições são armazenadas em PostgreSQL; não há envio automático de e-mail ou mensagens.
 
-O formulário encaminha os campos `name`, `whatsapp` (somente dígitos) e `email` ao webhook da Kinbox pelo servidor. Configurar `KINBOX_WEBHOOK_URL` em Secrets; nunca incluir seu valor no frontend ou nos logs. Automações posteriores dependem do cenário configurado e publicado na Kinbox. A confirmação de sucesso só aparece após o webhook aceitar o envio; falhas preservam o registro e exibem aviso para tentar novamente.
+O formulário encaminha os campos `name`, `whatsapp` (somente dígitos), `email` e `profession` ao webhook da Kinbox pelo servidor. Configurar `KINBOX_WEBHOOK_URL` em Secrets; nunca incluir seu valor no frontend ou nos logs. Automações posteriores dependem do cenário configurado e publicado na Kinbox. A confirmação de sucesso só aparece após o webhook aceitar o envio; falhas preservam o registro e exibem aviso para tentar novamente.
 
 - Frontend: `artifacts/itten` (rota `/`).
 - Captação: `POST /api/webinar/registrations`, definido no OpenAPI compartilhado.

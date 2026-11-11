@@ -22,24 +22,25 @@ router.post("/webinar/registrations", async (req, res): Promise<void> => {
 
   const parsed = RegisterWebinarBody.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: "Confira seu nome, WhatsApp e e-mail." });
+    res.status(400).json({ error: "Confira seu nome, profissão, WhatsApp e e-mail." });
     return;
   }
   const data = parsed.data;
   const name = data.name.trim();
   const email = data.email.trim().toLowerCase();
   const whatsapp = data.whatsapp.replace(/\D/g, "");
-  if (name.length < 2 || whatsapp.length < 10 || whatsapp.length > 15 || !data.consent) {
+  const profession = data.profession.trim();
+  if (name.length < 2 || profession.length < 2 || whatsapp.length < 10 || whatsapp.length > 15 || !data.consent) {
     res.status(400).json({ error: "Informe dados válidos e autorize o contato sobre o webinar." });
     return;
   }
 
   try {
     await db.insert(webinarRegistrations).values({
-      name, email, whatsapp, consent: true,
-    }).onConflictDoNothing({ target: webinarRegistrations.email });
+      name, email, whatsapp, profession, consent: true,
+    }).onConflictDoUpdate({ target: webinarRegistrations.email, set: { profession } });
     try {
-      await sendRegistrationToKinbox({ name, whatsapp, email });
+      await sendRegistrationToKinbox({ name, whatsapp, email, profession });
     } catch {
       // Never log the webhook URL, its response body, or the contact's personal data.
       req.log.error("Inscrição salva, mas o envio para Kinbox falhou");

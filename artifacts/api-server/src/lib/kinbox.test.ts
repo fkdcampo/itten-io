@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { sendRegistrationToKinbox } from "./kinbox.ts";
 
 const endpoint = "https://webhook.kinbox.com.br/v3/inbound/test";
-const contact = { name: "Teste técnico", whatsapp: "5511999990000", email: "test@example.invalid" };
+const contact = { name: "Teste técnico", whatsapp: "5511999990000", email: "test@example.invalid", profession: "Fisioterapeuta" };
 
-test("sends the three contact fields via server POST", async () => {
+test("sends contact fields including profession via server POST", async () => {
   let calls = 0;
   const request: typeof fetch = async (url, options) => {
     calls++;

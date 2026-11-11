@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-type RegistrationContact = { name: string; whatsapp: string; email: string };
+type RegistrationContact = { name: string; whatsapp: string; email: string; profession: string };
 
 export async function sendRegistrationToKinbox(
   contact: RegistrationContact,

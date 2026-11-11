@@ -34,6 +34,9 @@ export const registerWebinarBodyWhatsappMax = 25;
 
 export const registerWebinarBodyEmailMax = 254;
 
+export const registerWebinarBodyProfessionMin = 2;
+export const registerWebinarBodyProfessionMax = 120;
+
 export const registerWebinarBodyWebsiteMax = 0;
 
 
@@ -42,6 +45,7 @@ export const RegisterWebinarBody = zod.object({
   "name": zod.string().min(registerWebinarBodyNameMin).max(registerWebinarBodyNameMax),
   "whatsapp": zod.string().min(registerWebinarBodyWhatsappMin).max(registerWebinarBodyWhatsappMax),
   "email": zod.string().email().max(registerWebinarBodyEmailMax),
+  "profession": zod.string().min(registerWebinarBodyProfessionMin).max(registerWebinarBodyProfessionMax),
   "consent": zod.boolean(),
   "website": zod.string().max(registerWebinarBodyWebsiteMax).optional()
 })

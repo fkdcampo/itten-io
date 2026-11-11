@@ -7,6 +7,7 @@ export const webinarRegistrations = pgTable("webinar_registrations", {
   name: text("name").notNull(),
   whatsapp: text("whatsapp").notNull(),
   email: text("email").notNull().unique(),
+  profession: text("profession"),
   consent: boolean("consent").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
