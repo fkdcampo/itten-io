@@ -6,7 +6,7 @@ import franciscoPhoto from "@/assets/francisco-del-campo.png";
 import { getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js";
 import { CountrySelect } from "@/components/country-select";
 import { WhatsAppContact } from "@/components/whatsapp-contact";
-import { prepareWhatsAppConfirmation, WHATSAPP_CONFIRMATION_URL } from "@/lib/whatsapp";
+import { prepareWhatsAppConfirmation, buildWhatsAppConfirmationUrl } from "@/lib/whatsapp";
 
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -319,6 +319,7 @@ function RegistrationForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
+  const [confirmationUrl, setConfirmationUrl] = useState("");
 
   const validate = (): Errors => {
     const e: Errors = {};
@@ -350,12 +351,21 @@ function RegistrationForm() {
       document.getElementById(`f-${first}`)?.focus();
       return;
     }
-    const confirmation = prepareWhatsAppConfirmation();
+    const data = { name: name.trim(), profession: profession.trim(), whatsapp: whatsapp.trim(), country, email: email.trim(), consent: true as const, website };
+    const phone = parsePhoneNumberFromString(data.whatsapp, { defaultCountry: country, extract: false });
+    const countryName = new Intl.DisplayNames(["pt-BR"], { type: "region" }).of(country) ?? country;
+    const url = buildWhatsAppConfirmationUrl({
+      ...data,
+      country: `${countryName} (+${getCountryCallingCode(country)})`,
+      whatsapp: phone?.formatInternational() ?? data.whatsapp,
+    });
+    const confirmation = prepareWhatsAppConfirmation(url);
     try {
       const res = await reg.mutateAsync({
-        data: { name: name.trim(), profession: profession.trim(), whatsapp: whatsapp.trim(), country, email: email.trim(), consent: true, website },
+        data,
       });
       if (res.success) {
+        setConfirmationUrl(url);
         setDone(res.message || "Inscrição registrada.");
         confirmation.confirm();
       } else {
@@ -380,10 +390,10 @@ function RegistrationForm() {
         <h3 className="f-wide mt-6 text-3xl uppercase">Inscrição confirmada</h3>
         <p className="mt-4 text-lg leading-relaxed">{done}</p>
         <p className="mt-5 text-base leading-relaxed">
-          No WhatsApp, toque em Enviar para mandar “Confirmo minha inscrição” à Itten.
+          No WhatsApp, toque em Enviar para confirmar sua inscrição com o nome do webinar, a data e seus dados.
           Se a conversa não abriu, use o botão abaixo.
         </p>
-        <a href={WHATSAPP_CONFIRMATION_URL} target="_blank" rel="noopener noreferrer" className="btn-sq mt-5 bg-[var(--paper)] text-[var(--ink)]" data-testid="link-whatsapp-confirmation">
+        <a href={confirmationUrl} target="_blank" rel="noopener noreferrer" className="btn-sq mt-5 bg-[var(--paper)] text-[var(--ink)]" data-testid="link-whatsapp-confirmation">
           Confirmar pelo WhatsApp <ArrowRight className="h-4 w-4" />
         </a>
         <p className="f-mono mt-6 text-sm">{DATE_LINE}</p>
@@ -438,7 +448,7 @@ function RegistrationForm() {
         )}
       </button>
       <p className="text-sm leading-relaxed opacity-90">
-        Após o envio da inscrição, o WhatsApp abrirá com a mensagem “Confirmo minha inscrição” pronta para você enviar.
+        Após o envio da inscrição, o WhatsApp abrirá com o nome do webinar, a data e seus dados em uma mensagem de confirmação pronta para você enviar.
       </p>
     </form>
   );
@@ -449,8 +459,9 @@ function Register() {
     <section id="inscricao" className="scroll-mt-0 bg-[var(--verm)] text-[var(--paper)]">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-5 py-20 md:grid-cols-12 md:px-10 md:py-28">
         <Reveal className="md:col-span-6">
-          <p className="f-mono text-xs uppercase">Inscrição gratuita</p>
-          <h2 className="f-wide mt-4 text-[11vw] uppercase md:text-7xl">Participe do webinar gratuito</h2>
+          <p className="f-mono text-xs uppercase">Participe</p>
+          <h2 className="f-wide mt-4 text-[11vw] uppercase md:text-7xl">Webinar gratuito</h2>
+          <p className="f-wide mt-6 text-3xl md:text-4xl">Tecnologia para um futuro mais humano</p>
           <div className="mt-10 grid grid-cols-3 border-t border-[var(--paper)]">
             {[["Terça", "24 nov"], ["Horário", "19h30"], ["Fuso", "Brasília"]].map(([k, v]) => (
               <div key={k} className="border-b border-r border-[var(--paper)] py-4 pr-3 last:border-r-0 [&:not(:first-child)]:pl-3">

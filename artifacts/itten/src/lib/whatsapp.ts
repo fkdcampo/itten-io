@@ -1,8 +1,29 @@
 export const WHATSAPP_NUMBER = "5511992591387";
 export const WHATSAPP_DISPLAY = "+55 (11) 99259-1387";
 export const WHATSAPP_CONTACT_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
-export const WHATSAPP_CONFIRMATION_URL =
-  `${WHATSAPP_CONTACT_URL}?text=${encodeURIComponent("Confirmo minha inscrição")}`;
+interface RegistrationDetails {
+  name: string;
+  profession: string;
+  country: string;
+  whatsapp: string;
+  email: string;
+}
+
+export function buildWhatsAppConfirmationUrl(details: RegistrationDetails) {
+  const message = [
+    "Confirmo minha inscrição no webinar:",
+    "Tecnologia para um futuro mais humano",
+    "",
+    "Data: 24 de novembro de 2026, às 19h30 (horário de Brasília)",
+    "",
+    `Nome: ${details.name}`,
+    `Profissão: ${details.profession}`,
+    `País: ${details.country}`,
+    `Celular/WhatsApp: ${details.whatsapp}`,
+    `E-mail: ${details.email}`,
+  ].join("\n");
+  return `${WHATSAPP_CONTACT_URL}?text=${encodeURIComponent(message)}`;
+}
 
 interface ConfirmationWindow {
   closed: boolean;
@@ -15,6 +36,7 @@ interface ConfirmationWindow {
 // Reserve a tab during the click, before awaiting the webhook, to avoid popup blocking.
 // WhatsApp is never opened unless the registration response reports success.
 export function prepareWhatsAppConfirmation(
+  confirmationUrl: string,
   openWindow: (url: string, target: string) => ConfirmationWindow | null =
     (url, target) => window.open(url, target),
 ) {
@@ -33,7 +55,7 @@ export function prepareWhatsAppConfirmation(
   return {
     confirm() {
       try {
-        if (popup && !popup.closed) popup.location.replace(WHATSAPP_CONFIRMATION_URL);
+        if (popup && !popup.closed) popup.location.replace(confirmationUrl);
       } catch {
         // A manual confirmation link remains available in the original page.
       }
