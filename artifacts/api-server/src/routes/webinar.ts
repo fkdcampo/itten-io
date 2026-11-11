@@ -54,7 +54,7 @@ router.post("/webinar/registrations", async (req, res): Promise<void> => {
     }
     res.status(201).json(RegisterWebinarResponse.parse({
       success: true,
-      message: "Inscrição registrada! Nos vemos no dia 24 de novembro, às 19h30 (horário de Brasília).",
+      message: "Inscrição registrada! Nos vemos no dia 24 de novembro, às 19h30 (horário de São Paulo).",
     }));
   } catch {
     req.log.error("Falha ao registrar inscrição no webinar");

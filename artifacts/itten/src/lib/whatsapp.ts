@@ -14,7 +14,7 @@ export function buildWhatsAppConfirmationUrl(details: RegistrationDetails) {
     "Confirmo minha inscrição no webinar:",
     "Tecnologia para um futuro mais humano",
     "",
-    "Data: 24 de novembro de 2026, às 19h30 (horário de Brasília)",
+    "Data: 24 de novembro de 2026, às 19h30 (horário de São Paulo)",
     "",
     `Nome: ${details.name}`,
     `Profissão: ${details.profession}`,

@@ -45,7 +45,7 @@ function Logo({ white = false, className = "" }: { white?: boolean; className?: 
   );
 }
 
-const DATE_LINE = "Terça-feira, 24 de novembro de 2026, às 19h30 (horário de Brasília)";
+const DATE_LINE = "Terça-feira, 24 de novembro de 2026, às 19h30 (horário de São Paulo)";
 
 const PATHS = [
   {
@@ -159,7 +159,7 @@ function Hero() {
 }
 
 function DateStrip() {
-  const items = ["24 · 11 · 2026", "19h30 Brasília", "Online e gratuito", "Itten · Movido Lab"];
+  const items = ["24 · 11 · 2026", "19h30 São Paulo", "Online e gratuito", "Itten · Movido Lab"];
   const row = [...items, ...items, ...items, ...items];
   return (
     <div className="overflow-hidden border-y border-[var(--ink)] bg-[var(--paper)] py-4" aria-hidden>
@@ -465,7 +465,7 @@ function Register() {
           <h2 className="f-wide mt-4 text-[11vw] uppercase md:text-7xl">Webinar gratuito</h2>
           <p className="f-wide mt-6 text-3xl md:text-4xl">Tecnologia para um futuro mais humano</p>
           <div className="mt-10 grid grid-cols-3 border-t border-[var(--paper)]">
-            {[["Terça", "24 nov"], ["Horário", "19h30"], ["Fuso", "Brasília"]].map(([k, v]) => (
+            {[["Terça", "24 nov"], ["Horário", "19h30"], ["Fuso", "São Paulo"]].map(([k, v]) => (
               <div key={k} className="border-b border-r border-[var(--paper)] py-4 pr-3 last:border-r-0 [&:not(:first-child)]:pl-3">
                 <p className="f-mono text-[11px] uppercase opacity-90">{k}</p>
                 <p className="f-wide mt-2 text-xl md:text-2xl">{v}</p>
