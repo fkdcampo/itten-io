@@ -34,7 +34,7 @@ jobs:
           grep -q 'Tecnologia para um futuro mais humano' dist/index.html
           grep -q 'https://wa.me/5511992591387' dist/index.html
       - name: Record source revision for deployment verification
-        run: printf '{"source_commit":"%s"}\\n' "$GITHUB_SHA" > dist/build-info.json
+        run: node -e 'process.stdout.write(JSON.stringify({source_commit:process.env.GITHUB_SHA}))' > dist/build-info.json
       - name: Commit validated output to dedicated Hostinger deployment branch
         shell: bash
         run: |
