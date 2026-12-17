@@ -456,19 +456,8 @@ function Register() {
     <section id="inscricao" className="scroll-mt-0 bg-[var(--verm)] text-[var(--paper)]">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-5 py-20 md:grid-cols-12 md:px-10 md:py-28">
         <Reveal className="md:col-span-6">
-          <p className="f-mono text-xs uppercase">Participe</p>
-          <h2 className="f-wide mt-4 text-[11vw] uppercase md:text-7xl">Webinar gratuito</h2>
-          <p className="f-wide mt-6 text-3xl md:text-4xl">Tecnologia para um futuro mais humano</p>
-          <div className="mt-10 grid grid-cols-3 border-t border-[var(--paper)]">
-            {[["Terça", "24 nov"], ["Horário", "19h30"], ["Fuso", "São Paulo"]].map(([k, v]) => (
-              <div key={k} className="border-b border-r border-[var(--paper)] py-4 pr-3 last:border-r-0 [&:not(:first-child)]:pl-3">
-                <p className="f-mono text-[11px] uppercase opacity-90">{k}</p>
-                <p className="f-wide mt-2 text-xl md:text-2xl">{v}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-6 text-base">{DATE_LINE}</p>
-          <p className="f-mono mt-2 text-xs uppercase">Um evento Itten · Movido Lab</p>
+          <h2 className="f-wide text-[11vw] uppercase md:text-7xl">Entre em contato</h2>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed">Preencha o formulário para falar com a equipe da Itten.</p>
         </Reveal>
         <Reveal className="md:col-span-6 md:pl-8" delay={120}>
           <RegistrationForm />
