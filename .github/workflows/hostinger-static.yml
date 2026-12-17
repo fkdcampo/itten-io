@@ -1,0 +1,55 @@
+name: Build and deliver static Itten site to Hostinger
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: itten-production-static
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require real Hero media before any delivery
+        run: |
+          test -s public/media/hero-background.mp4
+          test -s public/media/quem-vai-te-encontrar-128.mp3
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - name: Validate complete static output
+        run: |
+          test -s dist/index.html
+          test -s dist/media/hero-background.mp4
+          test -s dist/media/quem-vai-te-encontrar-128.mp3
+          grep -q 'Sobre a Itten' dist/index.html
+          grep -q 'Tecnologia para um futuro mais humano' dist/index.html
+          grep -q 'https://wa.me/5511992591387' dist/index.html
+      - name: Commit validated output to dedicated Hostinger deployment branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/hostinger-dist"
+          if git ls-remote --exit-code --heads origin refs/heads/hostinger-dist >/dev/null 2>&1; then
+            git fetch origin refs/heads/hostinger-dist
+            git worktree add --detach "$OUT" FETCH_HEAD
+          else
+            git worktree add --detach "$OUT" HEAD
+            git -C "$OUT" switch --orphan hostinger-dist
+          fi
+          rsync -a --delete --exclude=.git dist/ "$OUT/"
+          git -C "$OUT" config user.name "github-actions[bot]"
+          git -C "$OUT" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$OUT" add -A
+          if ! git -C "$OUT" diff --cached --quiet; then
+            git -C "$OUT" commit -m "Deploy static build from $GITHUB_SHA"
+            git -C "$OUT" push origin HEAD:refs/heads/hostinger-dist
+          fi
