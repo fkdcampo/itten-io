@@ -124,9 +124,6 @@ function Hero() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(246,242,234,.18)_1px,transparent_1px)] bg-[size:12.5%_100%]" />
       </div>
       <div className="relative mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col justify-center px-5 pb-10 pt-40 sm:pt-28 md:px-10 md:pb-14">
-        <Reveal>
-          <p className="f-mono mb-6 text-lg uppercase md:text-2xl">Webinar gratuito · Um evento Itten · Movido Lab</p>
-        </Reveal>
         <Reveal delay={80}>
           <h1 className="f-wide max-w-[13ch] text-[11vw] uppercase md:text-[7.6vw] xl:text-[112px]" data-testid="text-hero-title">
             Tecnologia para um futuro mais humano
@@ -159,8 +156,7 @@ function Hero() {
 }
 
 function DateStrip() {
-  const items = ["24 · 11 · 2026", "19h30 São Paulo", "Online e gratuito", "Itten · Movido Lab"];
-  const row = [...items, ...items, ...items, ...items];
+  const row = Array.from({ length: 16 }, () => "O problema nunca foi o marketing");
   return (
     <div className="overflow-hidden border-y border-[var(--ink)] bg-[var(--paper)] py-4" aria-hidden>
       <div className="marquee flex w-max gap-10 whitespace-nowrap">
@@ -180,10 +176,10 @@ function Audience() {
     <section className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28">
       <div className="grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-4">
-          <p className="f-mono text-xs uppercase text-[var(--teal)]">Para quem é</p>
+          <p className="f-mono text-xs uppercase text-[var(--teal)]">Quem são nossos clientes?</p>
           <h2 className="f-wide mt-4 text-3xl uppercase md:text-4xl">
-            <span className="block">Para quem é</span>
-            <span className="block">de clínicas,</span>
+            <span className="block">Nossos clientes são</span>
+            <span className="block">clínicas,</span>
             <span className="block">hospitais e ILPI<span className="lowercase">s</span></span>
           </h2>
         </Reveal>
