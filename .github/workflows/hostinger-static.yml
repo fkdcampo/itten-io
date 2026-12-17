@@ -1,7 +1,7 @@
 name: Build and deliver static Itten site to Hostinger
 on:
   push:
-    branches: [main, chatgpt-sites-staging-2026-12-17]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/chatgpt-sites-staging-2026-12-17'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +33,8 @@ jobs:
           grep -q 'Sobre a Itten' dist/index.html
           grep -q 'Tecnologia para um futuro mais humano' dist/index.html
           grep -q 'https://wa.me/5511992591387' dist/index.html
+      - name: Record source revision for deployment verification
+        run: printf '{"source_commit":"%s"}\\n' "$GITHUB_SHA" > dist/build-info.json
       - name: Commit validated output to dedicated Hostinger deployment branch
         shell: bash
         run: |
