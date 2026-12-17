@@ -259,11 +259,10 @@ function Speaker() {
           </div>
         </Reveal>
         <Reveal className="md:col-span-7 md:pl-6" delay={100}>
-          <p className="f-mono text-xs uppercase text-[var(--verm)]">Quem conduz</p>
+          <p className="f-mono text-xs uppercase text-[var(--verm)]">Fundador e diretor geral</p>
           <h2 className="f-wide mt-4 text-4xl uppercase md:text-6xl">
-            <span className="block text-[var(--teal)]">Sobre</span>
             <span className="block">Francisco</span>
-            <span className="block">del Campo</span>
+            <span className="block">Del Campo</span>
           </h2>
           <p className="mt-8 max-w-xl text-lg leading-relaxed">
             Fundador da Itten, Francisco Del Campo é engenheiro formado pelo ITA, com mestrado em Administração e Marketing pela FEA-USP. Atuou na GE Healthcare, na Lumenis e em outras empresas, foi professor da ESPM e tem experiência direta em gestão e marketing de clínicas médicas.
