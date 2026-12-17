@@ -1,0 +1,57 @@
+name: Build static Itten preview
+on:
+  push:
+    branches: [static-preview-build-2026-12-17]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - name: Install locked dependencies
+        run: pnpm --filter @workspace/itten... install --frozen-lockfile
+      - name: Point frontend to static media
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          replacements = [
+              ('artifacts/itten/src/pages/landing.tsx', 'api/webinar/hero-video', 'media/hero-background.mp4'),
+              ('artifacts/itten/src/components/music-player.tsx', 'api/webinar/music', 'media/quem-vai-te-encontrar-128.mp3'),
+          ]
+          for filename, old, new in replacements:
+              path = Path(filename)
+              content = path.read_text()
+              assert content.count(old) == 1, f'Unexpected occurrences in {filename}'
+              path.write_text(content.replace(old, new))
+          PY
+      - name: Build Itten frontend
+        env:
+          PORT: '24832'
+          BASE_PATH: '/'
+          NODE_ENV: production
+        run: pnpm --filter @workspace/itten run build
+      - name: Validate the static site
+        run: |
+          test -f artifacts/itten/dist/public/index.html
+          test -d artifacts/itten/dist/public/assets
+          grep -R -l 'media/hero-background.mp4' artifacts/itten/dist/public/assets --include='*.js'
+          grep -R -l 'media/quem-vai-te-encontrar-128.mp3' artifacts/itten/dist/public/assets --include='*.js'
+          if grep -R -lE 'api/webinar/(hero-video|music)' artifacts/itten/dist/public/assets --include='*.js'; then exit 1; fi
+          du -sh artifacts/itten/dist/public
+          echo "HTML original:"
+          cat artifacts/itten/dist/public/index.html
+      - name: Package build
+        uses: actions/upload-artifact@v4
+        with:
+          name: itten-static-preview
+          path: artifacts/itten/dist/public/
+          if-no-files-found: error
+          retention-days: 1
